@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Nervus Matching O‘yini</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#1d4350,#a43931);
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    margin-bottom:10px;
+}
+
+.container{
+    display:flex;
+    justify-content:space-around;
+    margin-top:30px;
+}
+
+.column{
+    width:40%;
+}
+
+.item{
+    background:#ffffff;
+    color:#333;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.item:hover{
+    background:#f1f1f1;
+}
+
+.selected{
+    background:#ffd54f !important;
+}
+
+.correct{
+    background:#4caf50 !important;
+    color:white;
+    cursor:default;
+}
+
+.wrong{
+    background:#e53935 !important;
+    color:white;
+}
+
+#score{
+    margin-top:30px;
+    font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Nervus Matching O‘yini</h1>
+<p>Lotincha nerv nomlarini o‘zbekcha nomlari bilan moslashtiring</p>
+
+<div class="container">
+    <div class="column" id="latin">
+        <div class="item" data-id="1">Nervus olfactorius</div>
+        <div class="item" data-id="2">Nervus opticus</div>
+        <div class="item" data-id="3">Nervus oculomotorius</div>
+        <div class="item" data-id="4">Nervus trochlearis</div>
+        <div class="item" data-id="5">Nervus trigeminus</div>
+        <div class="item" data-id="6">Nervus abducens</div>
+        <div class="item" data-id="7">Nervus facialis</div>
+        <div class="item" data-id="8">Nervus vestibulocochlearis</div>
+        <div class="item" data-id="9">Nervus glossopharyngeus</div>
+        <div class="item" data-id="10">Nervus vagus</div>
+        <div class="item" data-id="11">Nervus accessorius</div>
+        <div class="item" data-id="12">Nervus hypoglossus</div>
+    </div>
+
+    <div class="column" id="uzbek">
+        <div class="item" data-id="5">Uch shoxli nerv</div>
+        <div class="item" data-id="1">Hid bilish nervi</div>
+        <div class="item" data-id="10">Adashgan nerv</div>
+        <div class="item" data-id="7">Yuz nervi</div>
+        <div class="item" data-id="2">Ko‘rish nervi</div>
+        <div class="item" data-id="12">Til osti nervi</div>
+        <div class="item" data-id="9">Til-yutqin nervi</div>
+        <div class="item" data-id="4">Blok nervi</div>
+        <div class="item" data-id="6">Yuzni chetga tortuvchi nerv</div>
+        <div class="item" data-id="8">Eshitish va muvozanat nervi</div>
+        <div class="item" data-id="11">Qo‘shimcha nerv</div>
+        <div class="item" data-id="3">Ko‘z harakat nervi</div>
+    </div>
+</div>
+
+<div id="score">To‘g‘ri javoblar: 0 / 12</div>
+
+<script>
+let selectedLatin = null;
+let score = 0;
+
+const latinItems = document.querySelectorAll('#latin .item');
+const uzbekItems = document.querySelectorAll('#uzbek .item');
+
+latinItems.forEach(item=>{
+    item.addEventListener('click',()=>{
+        if(item.classList.contains('correct')) return;
+        latinItems.forEach(i=>i.classList.remove('selected'));
+        selectedLatin = item;
+        item.classList.add('selected');
+    });
+});
+
+uzbekItems.forEach(item=>{
+    item.addEventListener('click',()=>{
+        if(!selectedLatin || item.classList.contains('correct')) return;
+
+        if(item.dataset.id === selectedLatin.dataset.id){
+            item.classList.add('correct');
+            selectedLatin.classList.add('correct');
+            score++;
+            document.getElementById('score').innerText =
+                `To‘g‘ri javoblar: ${score} / 12`;
+        }else{
+            item.classList.add('wrong');
+            selectedLatin.classList.add('wrong');
+            setTimeout(()=>{
+                item.classList.remove('wrong');
+                selectedLatin.classList.remove('wrong');
+            },600);
+        }
+
+        selectedLatin.classList.remove('selected');
+        selectedLatin = null;
+    });
+});
+</script>
+
+</body>
+</html>
